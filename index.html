@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Decoder</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                🌙
+            </button>
+            <h1>JWT Token Decoder</h1>
+            <p>Paste your JWT token below to decode its header, payload, and signature</p>
+        </div>
+        
+        <div class="main">
+            <div class="input-section">
+                <div class="section-title">Encoded JWT Token</div>
+                <textarea 
+                    id="tokenInput" 
+                    class="token-input" 
+                    placeholder="Paste your JWT token here..."
+                    spellcheck="false"
+                ></textarea>
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+            </div>
+            
+            <div class="output-section">
+                <div class="section-title">Decoded Token</div>
+                <div id="decodedOutput">
+                    <div class="info-message">
+                        Enter a JWT token on the left to see its decoded contents here
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="disclaimer">
+                🔒 All JWT decoding is performed locally in your browser. No data is sent to external services.
+            </div>
+           <a href="https://github.com/vlaim/jwt-decoder" target="_blank" rel="noopener noreferrer">Made with 🖤 in Wrocław</a>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
