@@ -125,6 +125,38 @@ class JWTDecoder {
         }
     }
 
+    formatJSONWithTimestamps(obj) {
+        if (!obj) {
+            return '';
+        }
+        
+        try {
+            const jsonString = JSON.stringify(obj, null, 2);
+            return this.addTimestampTooltips(jsonString, obj);
+        } catch (e) {
+            return 'Error formatting JSON';
+        }
+    }
+
+    addTimestampTooltips(jsonString, obj) {
+        const timestampFields = ['iat', 'exp', 'nbf', 'timestamp', 'created', 'updated', 'issued_at', 'expires_at'];
+        let result = jsonString;
+        
+        for (const [key, value] of Object.entries(obj)) {
+            if (timestampFields.includes(key) && typeof value === 'number' && value > 0) {
+                const date = new Date(value * 1000);
+                const localTime = date.toLocaleDateString('sv-SE') + ' ' + 
+                                date.toLocaleTimeString('en-US', { hour12: false }) + ' ' +
+                                date.toLocaleDateString('en', { timeZoneName: 'short' }).split(', ')[1];
+                const quotedKey = `"${key}"`;
+                const valueRegex = new RegExp(`(${quotedKey}:\\s*)(${value})`, 'g');
+                result = result.replace(valueRegex, `$1<span class="timestamp-value" data-tooltip="${localTime}">$2</span>`);
+            }
+        }
+        
+        return result;
+    }
+
     getDefaultToken() {
         return this.defaultToken;
     }
@@ -152,7 +184,7 @@ class UIManager {
         }
 
         const headerContent = this.jwtDecoder.formatJSON(decoded.header);
-        const payloadContent = this.jwtDecoder.formatJSON(decoded.payload);
+        const payloadContent = this.jwtDecoder.formatJSONWithTimestamps(decoded.payload);
         const signature = decoded.signature || '';
 
         this.elements.output.innerHTML = `
